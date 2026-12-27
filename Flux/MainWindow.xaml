@@ -1,0 +1,126 @@
+﻿<Window x:Class="Flux.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Flux" Width="760" Height="500" MinWidth="640" MinHeight="420"
+        WindowStartupLocation="CenterScreen"
+        Background="#1E1F26" Foreground="#E8E9F0" FontFamily="Segoe UI" FontSize="13">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#E8E9F0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#2A2C36"/>
+            <Setter Property="Foreground" Value="#E8E9F0"/>
+            <Setter Property="BorderBrush" Value="#444758"/>
+            <Setter Property="Padding" Value="6,4"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#4C5BD4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,6"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#2A2C36"/>
+            <Setter Property="Foreground" Value="#E8E9F0"/>
+            <Setter Property="Padding" Value="8,6"/>
+        </Style>
+        <Style TargetType="TabItem">
+            <Setter Property="Foreground" Value="#E8E9F0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Tab" Padding="16,8" Background="Transparent"
+                                BorderThickness="0,0,0,2" BorderBrush="Transparent">
+                            <ContentPresenter ContentSource="Header"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Tab" Property="BorderBrush" Value="#7C8CFF"/>
+                                <Setter TargetName="Tab" Property="Background" Value="#2A2C36"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <TabControl Background="Transparent" BorderThickness="0" Margin="10">
+        <TabItem Header="Profiles">
+            <DockPanel Margin="0,12,0,0">
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                    <Button DockPanel.Dock="Right" Content="Launch" Click="Launch_Click"/>
+                    <TextBlock Text="Profile"/>
+                    <ComboBox x:Name="ProfileBox" Width="200" HorizontalAlignment="Left" Foreground="Black"
+                              DisplayMemberPath="Name" SelectionChanged="Profile_Changed" IsSynchronizedWithCurrentItem="True"/>
+                    <Button Content="Delete" Click="Delete_Click" HorizontalAlignment="Left" Margin="8,0,0,0"/>
+                </DockPanel>
+
+                <Grid DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Name"/>
+                    <TextBox x:Name="NameBox" Grid.Column="1" Margin="0,0,12,0"/>
+                    <TextBlock Grid.Column="2" Text="FPS cap"/>
+                    <TextBox x:Name="FpsBox" Grid.Column="3" Margin="0,0,12,0"/>
+                    <Button Grid.Column="4" Content="Add profile" Click="Add_Click"/>
+                </Grid>
+
+                <DataGrid x:Name="ProfilesGrid" IsSynchronizedWithCurrentItem="True" AutoGenerateColumns="False"
+                          CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column"
+                          Background="#252731" RowBackground="#252731" Foreground="#E8E9F0"
+                          BorderBrush="#444758" GridLinesVisibility="None">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="FPS cap" Binding="{Binding Fps}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </TabItem>
+        <TabItem Header="FFlags">
+            <DockPanel Margin="0,12,0,0">
+                <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                    <Button DockPanel.Dock="Right" Content="Remove" Click="RemoveFlag_Click" Margin="8,0,0,0"/>
+                    <Button DockPanel.Dock="Right" Content="Set flag" Click="SetFlag_Click"/>
+                    <TextBox x:Name="FlagValueBox" DockPanel.Dock="Right" Width="90" Margin="0,0,8,0"/>
+                    <TextBlock DockPanel.Dock="Right" Text="Value"/>
+                    <ComboBox x:Name="FlagNameBox" Foreground="Black" Margin="0,0,12,0"/>
+                </DockPanel>
+                <ListBox x:Name="FlagList" Background="#252731"
+                         Foreground="#E8E9F0" BorderBrush="#444758"/>
+            </DockPanel>
+        </TabItem>
+        <TabItem Header="Mods">
+            <StackPanel Margin="0,16,0,0">
+                <DockPanel Margin="0,0,0,10">
+                    <TextBlock Text="Cursor (.png)" Width="140"/>
+                    <Button DockPanel.Dock="Right" Content="Reset" Tag="cursor.png" Click="ResetMod_Click" Margin="8,0,0,0"/>
+                    <Button DockPanel.Dock="Right" Content="Choose file" Tag="cursor.png" Click="ChooseMod_Click"/>
+                    <TextBlock/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,10">
+                    <TextBlock Text="Death sound (.ogg)" Width="140"/>
+                    <Button DockPanel.Dock="Right" Content="Reset" Tag="death.ogg" Click="ResetMod_Click" Margin="8,0,0,0"/>
+                    <Button DockPanel.Dock="Right" Content="Choose file" Tag="death.ogg" Click="ChooseMod_Click"/>
+                    <TextBlock/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,10">
+                    <TextBlock Text="Font (.ttf or .otf)" Width="140"/>
+                    <Button DockPanel.Dock="Right" Content="Reset" Tag="font.ttf" Click="ResetMod_Click" Margin="8,0,0,0"/>
+                    <Button DockPanel.Dock="Right" Content="Choose file" Tag="font.ttf" Click="ChooseMod_Click"/>
+                    <TextBlock/>
+                </DockPanel>
+                <TextBlock x:Name="ModStatus" TextWrapping="Wrap"/>
+            </StackPanel>
+        </TabItem>
+    </TabControl>
+</Window>
